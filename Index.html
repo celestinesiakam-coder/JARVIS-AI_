@@ -1,0 +1,95 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>J.A.R.V.I.S.</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;background:#030914;color:#b9eaff;
+ font-family:Arial,sans-serif;min-height:100vh;
+ background-image:radial-gradient(ellipse at center,#102c48 0%,#030914 65%);
+}
+header{padding:22px;text-align:center;border-bottom:1px solid #174c70;letter-spacing:5px}
+header h1{margin:0;color:#55caff;text-shadow:0 0 15px #168cff}
+header small{color:#528db4;letter-spacing:3px}
+main{max-width:750px;margin:auto;padding:22px}
+.status{text-align:center;color:#55caff;font-size:12px;letter-spacing:3px;margin:12px}
+.core{
+ width:210px;height:210px;margin:28px auto;
+ border:2px solid #42bfff;border-radius:50%;
+ display:grid;place-items:center;position:relative;
+ box-shadow:0 0 20px #168cff, inset 0 0 25px #168cff;
+ animation:pulse 3s infinite;
+}
+.core:before,.core:after{
+ content:"";position:absolute;border:1px solid #318fc9;
+ border-radius:50%;inset:13px;
+}
+.core:after{inset:27px;border-style:dashed;animation:spin 18s linear infinite}
+.core span{font-size:35px;color:#8ce5ff;text-shadow:0 0 20px #168cff}
+@keyframes pulse{50%{box-shadow:0 0 40px #168cff,inset 0 0 35px #168cff}}
+@keyframes spin{to{transform:rotate(360deg)}}
+h2{text-align:center;font-size:17px;font-weight:400}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:25px}
+.panel{
+ background:#071a2c;border:1px solid #18527b;
+ border-radius:10px;padding:18px;color:#8bdcff;
+ min-height:95px;
+}
+.panel b{display:block;margin-bottom:9px;color:#c4efff}
+button{
+ background:#092b46;border:1px solid #39baff;
+ color:#aeeaff;padding:13px;border-radius:8px;
+ font-size:14px;cursor:pointer;width:100%;
+}
+button:active{background:#14517b}
+.voice{max-width:300px;display:block;margin:20px auto}
+#message{text-align:center;min-height:25px;color:#73d6ff}
+.emergency{border-color:#b83242;color:#ff8793;margin-top:25px}
+footer{text-align:center;color:#42647f;font-size:11px;padding:25px}
+@media(max-width:420px){.core{width:180px;height:180px}}
+</style>
+</head>
+<body>
+<header>
+<h1>J.A.R.V.I.S.</h1>
+<small>JUST A RATHER VERY INTELLIGENT SYSTEM</small>
+</header>
+<main>
+<div class="status" id="status">● SYSTEM STANDBY</div>
+<div class="core"><span>J</span></div>
+<h2>GOOD EVENING. HOW MAY I ASSIST?</h2>
+<button class="voice" onclick="activate()">ACTIVATE VOICE</button>
+<p id="message">Awaiting your command.</p>
+<div class="grid">
+<div class="panel"><b>◷ SCHEDULE</b>Your daily agenda</div>
+<div class="panel"><b>⌁ WEATHER</b>Weather information</div>
+<div class="panel"><b>⌘ SCHOOL</b>School timetable</div>
+<div class="panel"><b>✧ FITNESS</b>Workout routine</div>
+<div class="panel"><b>♡ FAITH MODE</b>Prayer and Bible time</div>
+<div class="panel"><b>◉ SECURITY</b>Access controls</div>
+</div>
+<button class="emergency" onclick="shutdown()">EMERGENCY DEACTIVATION</button>
+</main>
+<footer>STARK-INSPIRED INTERFACE · PROTOTYPE 01</footer>
+<script>
+let active=false;
+function activate(){
+ active=!active;
+ document.getElementById("status").textContent=
+ active?"● INTERFACE ACTIVE":"● SYSTEM STANDBY";
+ document.getElementById("message").textContent=
+ active?"JARVIS interface activated.":"JARVIS interface paused.";
+}
+function shutdown(){
+ active=false;
+ document.getElementById("status").textContent="● ACCESS PAUSED";
+ document.getElementById("message").textContent=
+ "Local prototype paused. Connected device permissions are not revoked by this demo.";
+}
+</script>
+</body>
+</html>
